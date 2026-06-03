@@ -22,7 +22,7 @@ spec:
   selector:
     matchLabels:
       component: catalogue
-      tier: database
+      tier: app
       project: roboshop
   template:
     metadata:
