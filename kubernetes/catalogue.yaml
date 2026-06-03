@@ -1,0 +1,58 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catalogue
+  namespace: roboshop
+data:
+  MONGO: "true"
+  MONGO_URL: "mongodb://mongodb:27017/catalogue" 
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogue
+  namespace: roboshop
+  labels:
+    component: catalogue
+    project: roboshop
+    tier: app
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: catalogue
+      tier: database
+      project: roboshop
+  template:
+    metadata:
+      name: catalogue
+      labels:
+        component: catalogue
+        project: roboshop
+        tier: app
+    spec:
+      containers:
+        - name: catalogue
+          image: dd070/catalogue:v2
+          envFrom:
+            - confgiMapRef:
+                name:  catalogue
+
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  component: catalogue
+  namespace: roboshop 
+spec:
+  selector:
+    component: catalogue
+    project: roboshop
+    tier: app
+  ports:
+    - protocol: TCP
+      port: 8080       # service port
+      targetPort: 8080 #container port
