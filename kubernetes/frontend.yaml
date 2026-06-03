@@ -101,7 +101,7 @@ spec:
         volumeMounts:
           - name: nginx-conf
             mountPath: /etc/nginx/nginx.conf
-            subpath: nginx.conf
+            subPath: nginx.conf
             readOnly: true
       volumes:
         - name: nginx-conf
@@ -115,7 +115,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  component: frontend
+  name: frontend
   namespace: roboshop 
 spec:
   selector:

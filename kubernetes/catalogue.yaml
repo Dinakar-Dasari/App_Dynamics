@@ -36,7 +36,7 @@ spec:
         - name: catalogue
           image: dd070/catalogue:v2
           envFrom:
-            - confgiMapRef:
+            - configMapRef:
                 name:  catalogue
 
 
@@ -45,7 +45,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  component: catalogue
+  name: catalogue
   namespace: roboshop 
 spec:
   selector:
