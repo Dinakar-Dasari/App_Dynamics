@@ -58,11 +58,11 @@ metadata:
     project: roboshop
     tier: app
 spec: 
-selector:
-  component: cart
-  project: roboshop
-  tier: app
-ports:  
-  protocol: TCP
-  port: 8080
-  targetPort: 8080            
+  selector:
+    component: cart
+    project: roboshop
+    tier: app
+  ports:  
+    protocol: TCP
+    port: 8080
+    targetPort: 8080            
