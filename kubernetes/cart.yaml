@@ -26,13 +26,11 @@ metadata:
     tier: app
 spec:
   replicas: 1
-  # These are the labels replica set use to create pod replicas, this should match pod labels
   selector:
     matchLabels:
       component: cart
       project: roboshop
       tier: app
-  # This is pod definition
   template:
     metadata:
       labels:
@@ -67,4 +65,4 @@ metadata:
   ports:  
     protocol: TCP
     port: 8080
-    targetPort:8080            
+    targetPort: 8080            
