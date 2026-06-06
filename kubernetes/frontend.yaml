@@ -89,11 +89,13 @@ spec:
     matchLabels:
       component: frontend
       project: roboshop
+      tier: web
   template:
     metadata:
       labels:
         component: frontend
         project: roboshop
+        tier: web
     spec:
       containers:
       - name: frontend
@@ -126,3 +128,5 @@ spec:
     - protocol: TCP
       port: 80       # service port
       targetPort: 8080 #container port
+      nodePort: 32000
+  type: NodePort
